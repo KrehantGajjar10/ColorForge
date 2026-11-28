@@ -1,4 +1,4 @@
-import type { Palette, ThemeTokens } from "../types";
+import type { Palette, PaletteThemes, ThemeTokens } from "../types";
 
 export const themeTokenKeys: (keyof ThemeTokens)[] = [
   "background",
@@ -30,12 +30,29 @@ export function isValidThemeTokens(value: unknown): value is ThemeTokens {
   );
 }
 
+export function isValidPaletteThemes(value: unknown): value is PaletteThemes {
+  if (!isRecord(value)) {
+    return false;
+  }
+
+  return isValidThemeTokens(value.light) && isValidThemeTokens(value.dark);
+}
+
 export function isValidPalette(value: unknown): value is Palette {
-  return (
-    isRecord(value) &&
-    typeof value.id === "string" &&
-    typeof value.name === "string" &&
-    typeof value.description === "string" &&
-    isValidThemeTokens(value.tokens)
-  );
+  if (
+    !isRecord(value) ||
+    typeof value.id !== "string" ||
+    typeof value.name !== "string" ||
+    typeof value.description !== "string" ||
+    !isValidThemeTokens(value.tokens)
+  ) {
+    return false;
+  }
+
+  // Legacy palettes without themes remain valid.
+  if (value.themes === undefined) {
+    return true;
+  }
+
+  return isValidPaletteThemes(value.themes);
 }

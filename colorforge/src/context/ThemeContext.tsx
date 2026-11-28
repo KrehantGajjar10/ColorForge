@@ -8,6 +8,11 @@ import {
 } from "../utils/themeValidation";
 import { getSavedPalettes } from "../utils/savedPalettes";
 import {
+  getThemeTokens,
+  normalizePaletteThemes,
+  updatePaletteThemeTokens,
+} from "../utils/themeVariants";
+import {
   ThemeContext,
   createThemeVariables,
   fontFamilies,
@@ -121,12 +126,12 @@ function getPaletteFromUrl(): Palette | null {
       return null;
     }
 
-    return {
+    return normalizePaletteThemes({
       id: parsed.id,
       name,
       description,
       tokens: { ...parsed.tokens },
-    };
+    });
   } catch {
     return null;
   }
@@ -155,13 +160,14 @@ function getInitialPalette(): Palette {
     const original = palettes.find((item) => item.id === parsed.id);
 
     if (original) {
-      return {
+      return normalizePaletteThemes({
         ...original,
         tokens: {
           ...original.tokens,
           ...parsed.tokens,
         },
-      };
+        ...(parsed.themes ? { themes: parsed.themes } : {}),
+      });
     }
 
     const savedPalette = getSavedPalettes().find(
@@ -172,7 +178,7 @@ function getInitialPalette(): Palette {
       return palettes[0];
     }
 
-    return parsed;
+    return normalizePaletteThemes(parsed);
   } catch {
     return palettes[0];
   }
@@ -204,7 +210,7 @@ function getInitialPaletteBaseline(): Palette {
     const original = palettes.find((item) => item.id === parsed.id);
 
     if (original) {
-      return original;
+      return normalizePaletteThemes(original);
     }
 
     const savedPalette = getSavedPalettes().find(
@@ -212,7 +218,9 @@ function getInitialPaletteBaseline(): Palette {
     );
 
     if (savedPalette) {
-      return savedPalette;
+      if (savedPalette) {
+        return normalizePaletteThemes(savedPalette);
+      }
     }
 
     const storedBaseline = localStorage.getItem(BASELINE_STORAGE_KEY);
@@ -225,7 +233,7 @@ function getInitialPaletteBaseline(): Palette {
       }
     }
 
-    return parsed;
+    return normalizePaletteThemes(parsed);
   } catch {
     return palettes[0];
   }
@@ -298,16 +306,10 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
   }
 
   function selectPalette(nextPalette: Palette) {
-    const baseline = {
-      ...nextPalette,
-      tokens: { ...nextPalette.tokens },
-    };
+    const normalized = normalizePaletteThemes(nextPalette);
 
-    setPaletteBaseline(baseline);
-    setPalette({
-      ...nextPalette,
-      tokens: { ...nextPalette.tokens },
-    });
+    setPaletteBaseline(normalized);
+    setPalette(normalizePaletteThemes(normalized));
   }
 
   function selectPaletteById(id: string) {
@@ -321,24 +323,22 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
   }
 
   function updatePalette(nextPalette: Palette) {
-    setPalette(nextPalette);
+    setPalette(normalizePaletteThemes(nextPalette));
   }
 
   function updateToken(key: keyof ThemeTokens, value: string) {
-    setPalette((current) => ({
-      ...current,
-      tokens: {
-        ...current.tokens,
+    setPalette((current) => {
+      const activeTokens = getThemeTokens(current, colorMode);
+
+      return updatePaletteThemeTokens(current, colorMode, {
+        ...activeTokens,
         [key]: value,
-      },
-    }));
+      });
+    });
   }
 
   function resetPalette() {
-    setPalette({
-      ...paletteBaseline,
-      tokens: { ...paletteBaseline.tokens },
-    });
+    setPalette(normalizePaletteThemes(paletteBaseline));
   }
 
   return (
@@ -361,7 +361,11 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
       <div
         className="min-h-screen transition-colors duration-300"
         style={{
-          ...createThemeVariables(palette.tokens, colorMode, borderRadius),
+          ...createThemeVariables(
+            getThemeTokens(palette, colorMode),
+            colorMode,
+            borderRadius,
+          ),
           fontFamily,
         }}
       >

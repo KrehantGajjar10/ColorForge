@@ -55,40 +55,25 @@ export function createThemeVariables(
   mode: ColorMode = "light",
   borderRadius = 12,
 ): CSSProperties {
-  const surfaceTokens =
-    mode === "dark"
-      ? {
-          background: "#171714",
-          foreground: "#f5f3ed",
-          secondary: "#23231f",
-          secondaryForeground: "#f5f3ed",
-          muted: "#2d2c27",
-          mutedForeground: "#b8b4a9",
-          border: "#414038",
-        }
-      : {
-          background: tokens.background,
-          foreground: tokens.foreground,
-          secondary: tokens.secondary,
-          secondaryForeground: tokens.secondaryForeground,
-          muted: tokens.muted,
-          mutedForeground: tokens.mutedForeground,
-          border: tokens.border,
-        };
-
   return {
     colorScheme: mode,
-    "--cf-background": surfaceTokens.background,
-    "--cf-foreground": surfaceTokens.foreground,
+
+    "--cf-background": tokens.background,
+    "--cf-foreground": tokens.foreground,
+
     "--cf-primary": tokens.primary,
     "--cf-primary-foreground": tokens.primaryForeground,
-    "--cf-secondary": surfaceTokens.secondary,
-    "--cf-secondary-foreground": surfaceTokens.secondaryForeground,
+
+    "--cf-secondary": tokens.secondary,
+    "--cf-secondary-foreground": tokens.secondaryForeground,
+
     "--cf-accent": tokens.accent,
     "--cf-accent-foreground": tokens.accentForeground,
-    "--cf-muted": surfaceTokens.muted,
-    "--cf-muted-foreground": surfaceTokens.mutedForeground,
-    "--cf-border": surfaceTokens.border,
+
+    "--cf-muted": tokens.muted,
+    "--cf-muted-foreground": tokens.mutedForeground,
+
+    "--cf-border": tokens.border,
     "--cf-radius": `${borderRadius}px`,
   } as CSSProperties;
 }

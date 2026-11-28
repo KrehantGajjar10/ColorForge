@@ -6,6 +6,11 @@ import type { Palette } from "../../types";
 import { themeTokenDefinitions } from "../../data/themeTokens";
 import TokenGroup from "./palette-editor/TokenGroup";
 import { tokenGroups, type TokenKey } from "./palette-editor/tokenGroups";
+import { useTheme } from "../../context/useTheme";
+import {
+  getThemeTokens,
+  updatePaletteThemeTokens,
+} from "../../utils/themeVariants";
 
 interface PaletteEditorProps {
   palette: Palette;
@@ -23,6 +28,9 @@ export default function PaletteEditor({
   const [hexValues, setHexValues] = useState<Partial<Record<TokenKey, string>>>(
     {},
   );
+  const { colorMode } = useTheme();
+
+  const tokens = getThemeTokens(palette, colorMode);
 
   const filteredGroups = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -50,13 +58,12 @@ export default function PaletteEditor({
   );
 
   function updateColor(key: TokenKey, color: string) {
-    onChange({
-      ...palette,
-      tokens: {
-        ...palette.tokens,
+    onChange(
+      updatePaletteThemeTokens(palette, colorMode, {
+        ...tokens,
         [key]: color,
-      },
-    });
+      }),
+    );
 
     setHexValues((current) => {
       const next = { ...current };
@@ -66,16 +73,18 @@ export default function PaletteEditor({
   }
 
   function updateHex(key: TokenKey, value: string) {
-    setHexValues((current) => ({ ...current, [key]: value }));
+    setHexValues((current) => ({
+      ...current,
+      [key]: value,
+    }));
 
     if (/^#[0-9a-fA-F]{6}$/.test(value)) {
-      onChange({
-        ...palette,
-        tokens: {
-          ...palette.tokens,
+      onChange(
+        updatePaletteThemeTokens(palette, colorMode, {
+          ...tokens,
           [key]: value.toLowerCase(),
-        },
-      });
+        }),
+      );
     }
   }
 
@@ -89,10 +98,10 @@ export default function PaletteEditor({
 
   async function copyColor(key: TokenKey, label: string) {
     try {
-      await navigator.clipboard.writeText(palette.tokens[key]);
+      await navigator.clipboard.writeText(tokens[key]);
 
       toast.success(`${label} copied`, {
-        description: palette.tokens[key].toUpperCase(),
+        description: tokens[key].toUpperCase(),
       });
     } catch {
       toast.error("Couldn't copy color", {
@@ -131,7 +140,9 @@ export default function PaletteEditor({
             style={{ color: "var(--cf-muted-foreground)" }}
           />
 
-          <h3 className="text-sm font-semibold">Colors</h3>
+          <h3 className="text-sm font-semibold">
+            {colorMode === "light" ? "Light colors" : "Dark colors"}
+          </h3>
 
           <span
             className="rounded-md px-1.5 py-0.5 text-[10px] tabular-nums"
@@ -206,7 +217,7 @@ export default function PaletteEditor({
             id={group.id}
             label={group.label}
             tokens={group.tokens}
-            values={palette.tokens}
+            values={tokens}
             collapsed={!search && collapsedGroups.includes(group.id)}
             drafts={hexValues}
             onToggle={toggleGroup}

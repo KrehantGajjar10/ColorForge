@@ -3,6 +3,7 @@ import { Copy, Check } from "lucide-react";
 import type { Palette } from "../../types";
 import { themeTokenDefinitions } from "../../data/themeTokens";
 import { useTheme } from "../../context/useTheme";
+import { getThemeTokens } from "../../utils/themeVariants";
 
 interface PalettePreviewProps {
   palette: Palette;
@@ -11,7 +12,7 @@ interface PalettePreviewProps {
 export default function PalettePreview({ palette }: PalettePreviewProps) {
   const [copied, setCopied] = useState<string | null>(null);
   const { colorMode } = useTheme();
-  const tokens = palette.tokens;
+  const tokens = getThemeTokens(palette, colorMode);
   const isDark = colorMode === "dark";
 
   async function copyColor(color: string) {

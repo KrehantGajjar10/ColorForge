@@ -8,6 +8,8 @@ import SavedPaletteSection from "../../../components/palette/SavedPaletteSection
 import TypographySettings from "./TypographySettings";
 import OtherSettings from "./OtherSettings";
 import AccessibilitySettings from "./accessibility/AccessibilitySettings";
+import { useTheme } from "../../../context/useTheme";
+import { getThemeTokens } from "../../../utils/themeVariants";
 
 import type { Palette as PaletteType } from "../../../types";
 import type { FontFamily } from "../../../context/theme-context";
@@ -37,6 +39,13 @@ export default function EditorSidebar({
   const [settingsTab, setSettingsTab] = useState<SettingsTab>("colors");
   const [search, setSearch] = useState("");
   const [paletteListOpen, setPaletteListOpen] = useState(true);
+
+  const { colorMode } = useTheme();
+
+  const activePalette = {
+    ...palette,
+    tokens: getThemeTokens(palette, colorMode),
+  };
 
   const tablistId = useId();
   const tabRefs = useRef<Record<SettingsTab, HTMLButtonElement | null>>({
@@ -394,8 +403,8 @@ export default function EditorSidebar({
 
         {settingsTab === "accessibility" && (
           <AccessibilitySettings
-            key={`${palette.id}-${palette.tokens.primary}-${palette.tokens.primaryForeground}`}
-            palette={palette}
+            key={`${palette.id}-${colorMode}-${activePalette.tokens.primary}-${activePalette.tokens.primaryForeground}`}
+            palette={activePalette}
           />
         )}
       </div>
