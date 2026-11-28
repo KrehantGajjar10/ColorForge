@@ -2,8 +2,10 @@ import type { Palette } from "../types";
 import {
   isRecord,
   isValidPalette,
+  isValidPaletteThemes,
   isValidThemeTokens,
 } from "./themeValidation";
+import { normalizePaletteThemes } from "./themeVariants";
 
 const STORAGE_KEY = "colorforge-saved-palettes";
 const FAVORITES_STORAGE_KEY = "colorforge-favorite-palettes";
@@ -26,7 +28,9 @@ export function getSavedPalettes(): Palette[] {
 
     if (!Array.isArray(parsed)) return [];
 
-    return parsed.filter(isValidPalette);
+    return parsed
+      .filter(isValidPalette)
+      .map((palette) => normalizePaletteThemes(palette));
   } catch {
     return [];
   }
@@ -104,11 +108,17 @@ export function savePaletteSnapshot(palette: Palette, name: string): Palette {
     throw new Error("Enter a name for your palette.");
   }
 
+  const normalizedPalette = normalizePaletteThemes(palette);
+
   const savedPalette: Palette = {
     id: createCustomPaletteId(),
     name: trimmedName,
     description: "Custom palette saved from your current design tokens.",
-    tokens: { ...palette.tokens },
+    tokens: { ...normalizedPalette.themes!.light },
+    themes: {
+      light: { ...normalizedPalette.themes!.light },
+      dark: { ...normalizedPalette.themes!.dark },
+    },
   };
 
   storePalettes([...getSavedPalettes(), savedPalette]);
@@ -139,7 +149,7 @@ export function parsePaletteJson(content: string): ImportedPalette {
     );
   }
 
-  return {
+  const importedPalette: ImportedPalette = {
     name: parsed.name.trim(),
     description:
       typeof parsed.description === "string" && parsed.description.trim()
@@ -147,14 +157,30 @@ export function parsePaletteJson(content: string): ImportedPalette {
         : "Imported palette from ColorForge JSON.",
     tokens: { ...parsed.tokens },
   };
+
+  if (isValidPaletteThemes(parsed.themes)) {
+    importedPalette.themes = {
+      light: { ...parsed.themes.light },
+      dark: { ...parsed.themes.dark },
+    };
+  }
+
+  return importedPalette;
 }
 
 export function saveImportedPalette(importedPalette: ImportedPalette): Palette {
-  const savedPalette: Palette = {
+  const normalizedPalette = normalizePaletteThemes({
+    ...importedPalette,
     id: createCustomPaletteId(),
-    name: importedPalette.name,
-    description: importedPalette.description,
-    tokens: { ...importedPalette.tokens },
+  });
+
+  const savedPalette: Palette = {
+    ...normalizedPalette,
+    tokens: { ...normalizedPalette.themes!.light },
+    themes: {
+      light: { ...normalizedPalette.themes!.light },
+      dark: { ...normalizedPalette.themes!.dark },
+    },
   };
 
   storePalettes([...getSavedPalettes(), savedPalette]);

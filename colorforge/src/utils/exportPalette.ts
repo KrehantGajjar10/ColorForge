@@ -1,10 +1,13 @@
 import type { Palette } from "../types";
 import type { FontFamily } from "../context/theme-context";
+import { normalizePaletteThemes } from "./themeVariants";
 
 export function exportPaletteAsJson(palette: Palette): void {
+  const normalizedPalette = normalizePaletteThemes(palette);
+
   const content = JSON.stringify(
     {
-      ...palette,
+      ...normalizedPalette,
       exportedAt: new Date().toISOString(),
     },
     null,
@@ -38,34 +41,36 @@ export function generatePaletteCss(
   borderRadius: number,
   fontFamily: FontFamily,
 ): string {
-  const { tokens } = palette;
+  const normalizedPalette = normalizePaletteThemes(palette);
+  const lightTokens = normalizedPalette.themes!.light;
+  const darkTokens = normalizedPalette.themes!.dark;
 
   const lightVariables = {
-    "--cf-background": tokens.background,
-    "--cf-foreground": tokens.foreground,
-    "--cf-primary": tokens.primary,
-    "--cf-primary-foreground": tokens.primaryForeground,
-    "--cf-secondary": tokens.secondary,
-    "--cf-secondary-foreground": tokens.secondaryForeground,
-    "--cf-accent": tokens.accent,
-    "--cf-accent-foreground": tokens.accentForeground,
-    "--cf-muted": tokens.muted,
-    "--cf-muted-foreground": tokens.mutedForeground,
-    "--cf-border": tokens.border,
+    "--cf-background": lightTokens.background,
+    "--cf-foreground": lightTokens.foreground,
+    "--cf-primary": lightTokens.primary,
+    "--cf-primary-foreground": lightTokens.primaryForeground,
+    "--cf-secondary": lightTokens.secondary,
+    "--cf-secondary-foreground": lightTokens.secondaryForeground,
+    "--cf-accent": lightTokens.accent,
+    "--cf-accent-foreground": lightTokens.accentForeground,
+    "--cf-muted": lightTokens.muted,
+    "--cf-muted-foreground": lightTokens.mutedForeground,
+    "--cf-border": lightTokens.border,
   };
 
   const darkVariables = {
-    "--cf-background": "#171714",
-    "--cf-foreground": "#f5f3ed",
-    "--cf-primary": tokens.primary,
-    "--cf-primary-foreground": tokens.primaryForeground,
-    "--cf-secondary": "#23231f",
-    "--cf-secondary-foreground": "#f5f3ed",
-    "--cf-accent": tokens.accent,
-    "--cf-accent-foreground": tokens.accentForeground,
-    "--cf-muted": "#2d2c27",
-    "--cf-muted-foreground": "#b8b4a9",
-    "--cf-border": "#414038",
+    "--cf-background": darkTokens.background,
+    "--cf-foreground": darkTokens.foreground,
+    "--cf-primary": darkTokens.primary,
+    "--cf-primary-foreground": darkTokens.primaryForeground,
+    "--cf-secondary": darkTokens.secondary,
+    "--cf-secondary-foreground": darkTokens.secondaryForeground,
+    "--cf-accent": darkTokens.accent,
+    "--cf-accent-foreground": darkTokens.accentForeground,
+    "--cf-muted": darkTokens.muted,
+    "--cf-muted-foreground": darkTokens.mutedForeground,
+    "--cf-border": darkTokens.border,
   };
 
   function formatVariables(variables: Record<string, string>): string {

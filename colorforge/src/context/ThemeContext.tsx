@@ -4,6 +4,7 @@ import type { Palette, ThemeTokens } from "../types";
 import {
   isRecord,
   isValidPalette,
+  isValidPaletteThemes,
   isValidThemeTokens,
 } from "../utils/themeValidation";
 import { getSavedPalettes } from "../utils/savedPalettes";
@@ -131,6 +132,14 @@ function getPaletteFromUrl(): Palette | null {
       name,
       description,
       tokens: { ...parsed.tokens },
+      ...(isValidPaletteThemes(parsed.themes)
+        ? {
+            themes: {
+              light: { ...parsed.themes.light },
+              dark: { ...parsed.themes.dark },
+            },
+          }
+        : {}),
     });
   } catch {
     return null;
