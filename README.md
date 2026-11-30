@@ -2,98 +2,117 @@
 
 **Create. Customize. Preview. Export.**
 
-ColorForge is a modern, browser-based theme customization tool for creating and managing beautiful color palettes. It provides a creative workspace where you can customize colors, experiment with typography, adjust global design settings, and preview your themes across different interface layouts in real time.
+ColorForge is a browser-based theme editor that helps you create, customize, and manage color systems for your projects. Start with a ready-made palette or build your own, fine-tune individual design tokens, and see your changes applied instantly across different interface previews.
 
-Whether you're designing a dashboard, application interface, or marketing website, ColorForge helps you build consistent visual themes and export them for your own projects.
+Build consistent light and dark themes, save your work, share palettes, and export ready-to-use CSS variables.
+
+---
 
 ## Features
 
-### 🎨 Theme Customization
+### 🎨 Theme Editor
 
-- Explore a collection of ready-made color palettes.
-- Customize individual theme colors using color controls and HEX values.
-- Edit primary, secondary, accent, background, foreground, muted, and border colors.
-- Copy color values directly to your clipboard.
-- Reset customized colors to their original palette values.
-- See theme changes reflected instantly throughout the editor.
+- Explore a collection of built-in color palettes.
+- Customize individual semantic color tokens.
+- Edit HEX color values and copy them to your clipboard.
+- Search through built-in and saved palettes.
+- Reset customized palettes to their original values.
+- See changes reflected instantly in the preview.
+
+### 🌓 Independent Light & Dark Themes
+
+- Customize light and dark theme variants independently.
+- Switch between appearance modes while editing.
+- Maintain separate color values for each mode.
+- Preview both themes without losing your customizations.
+- Share and export palettes with both theme variants.
 
 ### 💾 Palette Management
 
 - Save custom palettes with personalized names.
-- Access and reuse your saved palettes.
-- Share palettes through generated shareable links.
-- Restore shared palettes when opening their links.
-- Export palettes as JSON files for backup and reuse.
-
-### 📦 CSS Theme Export
-
-- Generate CSS variables from the active palette.
-- Export both light and dark theme variables.
-- Include the selected font family and global border radius.
-- Preview generated CSS directly inside the editor.
-- Copy CSS to your clipboard.
-- Download themes as `.css` files.
-
-### 🌓 Appearance & Typography
-
-- Switch between light and dark appearance modes.
-- Choose from multiple font families:
-  - Inter
-  - Geist
-  - System
-  - Arial
-  - Georgia
-  - Monospace
-- Preview typography changes throughout the editor.
-- Automatically preserve selected appearance and typography preferences.
+- Browse and reuse saved palettes.
+- Search for palettes by name.
+- Generate shareable palette URLs.
+- Restore shared themes from their URLs.
+- Export palettes as JSON files.
+- Import previously exported palette data.
 
 ### 🖥️ Live Interface Previews
 
-Preview your themes across four different interface layouts:
+See how your theme looks across different interface layouts:
 
 | Preview | Description |
 | --- | --- |
-| **Cards** | A collection of diverse UI cards and components. |
-| **Dashboard** | A dashboard interface with statistics and data visualizations. |
+| **Cards** | A collection of UI cards and components. |
+| **Dashboard** | A dashboard layout with statistics and data visualizations. |
 | **Application** | A project management interface with workspace elements and tasks. |
 | **Marketing** | A landing page layout with features, testimonials, and pricing sections. |
 
 Additional preview capabilities:
 
-- Switch between preview layouts instantly.
-- See theme changes in real time.
-- Open the preview workspace in fullscreen mode.
-- Experience responsive layouts across different screen sizes.
+- Instant theme synchronization.
+- Switch between preview layouts.
+- Full-screen preview workspace.
+- Responsive interface layouts.
+
+### ✍️ Typography Settings
+
+- Choose from multiple font families.
+- Preview typography changes throughout the interface.
+- Customize the visual identity of your theme.
+
+Available font families:
+
+- Inter
+- Geist
+- System
+- Arial
+- Georgia
+- Monospace
 
 ### ⚙️ Global Design Settings
 
 - Customize the global border radius.
-- Preview corner styles on cards, buttons, and input elements.
-- Apply radius changes consistently throughout the website.
-- Preserve your selected radius across browser sessions.
+- Preview radius changes on interface components.
+- Keep design settings consistent across previews.
+
+### ♿ Accessibility
+
+- Inspect foreground and background color contrast.
+- Review contrast results while customizing colors.
+- Use accessibility settings to make more readable themes.
+
+### 📦 Developer Exports
+
+- Export palettes as JSON.
+- Generate CSS custom properties.
+- Export light and dark theme variables.
+- Include typography and global radius settings in CSS exports.
+- Copy generated CSS.
+- Download CSS files for use in other projects.
+
+---
 
 ## Tech Stack
 
 | Technology | Purpose |
 | --- | --- |
-| React 19 | Frontend UI development |
+| React 19 | UI development |
 | TypeScript | Type safety |
-| Vite | Development server and build tool |
-| Tailwind CSS v4 | Styling and responsive layouts |
+| Vite | Development and build tooling |
+| Tailwind CSS v4 | Styling |
 | React Router | Client-side routing |
 | Lucide React | Icons |
 | Sonner | Toast notifications |
 
-## Getting Started
+---
 
-Follow these steps to run ColorForge locally.
+## Getting Started
 
 ### Prerequisites
 
-Make sure you have the following installed:
-
 - [Node.js](https://nodejs.org/)
-- npm (included with Node.js)
+- npm
 - [Git](https://git-scm.com/)
 
 ### Installation
@@ -122,13 +141,15 @@ npm install
 npm run dev
 ```
 
-**5. Open the application**
+**5. Open ColorForge**
 
-Visit the local URL displayed in your terminal, usually:
+Visit the local URL displayed in your terminal. By default:
 
 ```text
 http://localhost:5173
 ```
+
+---
 
 ## Available Scripts
 
@@ -136,17 +157,21 @@ Run these commands from the `colorforge/` directory.
 
 | Command | Description |
 | --- | --- |
-| `npm run dev` | Starts the development server. |
-| `npm run build` | Runs TypeScript checks and creates a production build. |
-| `npm run lint` | Runs ESLint. |
-| `npm run preview` | Previews the production build locally. |
+| `npm run dev` | Start the development server |
+| `npm run build` | Run TypeScript checks and create a production build |
+| `npm run lint` | Run ESLint |
+| `npm run preview` | Preview the production build locally |
+
+---
 
 ## Application Routes
 
 | Route | Description |
 | --- | --- |
-| `/` | ColorForge landing page. |
-| `/editor` | Theme customization workspace. |
+| `/` | ColorForge landing page |
+| `/editor` | Theme customization workspace |
+
+---
 
 ## Project Structure
 
@@ -184,33 +209,28 @@ ColorForge/
 │   │
 │   ├── package.json
 │   ├── vite.config.ts
-│   └── tsconfig files
+│   └── TypeScript configuration
 │
 └── README.md
 ```
 
+---
+
 ## Data & Storage
 
-ColorForge currently works entirely in the browser without requiring a backend server or database.
+ColorForge currently runs entirely in the browser and does not require a backend server or database.
 
-Browser local storage is used to preserve information such as:
+Browser local storage is used to preserve supported application data, including:
 
-- Selected palette and customized color values.
-- Saved custom palettes.
-- Light or dark appearance preference.
-- Selected font family.
-- Global border radius preference.
+- Selected palette and customized theme values.
+- Saved palettes.
+- Appearance preference.
+- Typography preference.
+- Global design settings.
 
-Shareable palette links allow users to distribute and restore their themes through URL-based palette data.
+Palette sharing uses URL-based theme data, allowing customized palettes to be shared and restored through generated links.
 
-## Future Improvements
-
-ColorForge is an evolving project. Future improvements may include:
-
-- More built-in palettes and design presets.
-- Additional export formats and customization options.
-- More interface preview components.
-- Improved theme organization and management.
+---
 
 ## Contributing
 
@@ -219,8 +239,10 @@ Suggestions, bug reports, and contributions are welcome.
 1. Fork the repository.
 2. Create a new branch.
 3. Make your changes.
-4. Test your changes locally.
+4. Run the available checks.
 5. Submit a pull request.
+
+---
 
 ## Author
 
@@ -230,4 +252,10 @@ Suggestions, bug reports, and contributions are welcome.
 
 ---
 
-If you find ColorForge useful, consider giving the repository a ⭐ on GitHub!
+<p align="center">
+  Made for curious minds and colorful ideas.
+</p>
+
+<p align="center">
+  If you find ColorForge useful, consider giving the repository a ⭐
+</p>
