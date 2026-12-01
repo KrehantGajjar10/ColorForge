@@ -41,6 +41,7 @@ export default function HeaderActions({
       <button
         type="button"
         onClick={onReset}
+        aria-label="Reset current palette"
         className="hidden h-9 items-center gap-2 rounded-lg px-2.5 text-xs font-medium transition-opacity hover:opacity-70 sm:inline-flex"
         title="Reset current palette"
       >
@@ -71,6 +72,7 @@ export default function HeaderActions({
       <button
         type="button"
         onClick={onSave}
+        aria-label="Save palette"
         className="flex h-9 items-center gap-1.5 rounded-lg px-2 text-xs font-medium transition-opacity hover:opacity-70 sm:px-3"
         title="Save palette"
       >
@@ -81,6 +83,7 @@ export default function HeaderActions({
       <button
         type="button"
         onClick={onShare}
+        aria-label="Copy share link"
         className="flex h-9 items-center gap-1.5 rounded-lg px-2 text-xs font-medium transition-opacity hover:opacity-70 sm:px-3"
         title="Copy share link"
       >
@@ -114,6 +117,7 @@ export default function HeaderActions({
       <button
         type="button"
         onClick={onExportCss}
+        aria-label="Export theme as CSS"
         className="flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-opacity hover:opacity-70 sm:px-3"
         style={iconButtonStyle}
         title="Export theme as CSS"
