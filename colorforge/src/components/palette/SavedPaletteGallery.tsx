@@ -31,6 +31,7 @@ export default function SavedPaletteGallery({
               My Saved Palettes
             </h3>
           </div>
+
           <p
             className="mt-1 text-sm"
             style={{ color: "var(--cf-muted-foreground)" }}
@@ -40,13 +41,13 @@ export default function SavedPaletteGallery({
         </div>
 
         <span
-          className="rounded-full border px-2.5 py-1 text-xs font-medium"
+          className="shrink-0 rounded-full border px-2.5 py-1 text-xs font-medium"
           style={{
             borderColor: "var(--cf-border)",
             color: "var(--cf-muted-foreground)",
           }}
         >
-          {palettes.length} saved
+          {palettes.length} {palettes.length === 1 ? "palette" : "palettes"}
         </span>
       </div>
 
@@ -60,12 +61,14 @@ export default function SavedPaletteGallery({
             style={{ color: "var(--cf-muted-foreground)" }}
             aria-hidden="true"
           />
+
           <p
             className="mt-3 text-sm font-medium"
             style={{ color: "var(--cf-foreground)" }}
           >
             Your collection starts here
           </p>
+
           <p
             className="mt-1 max-w-sm text-xs leading-5"
             style={{ color: "var(--cf-muted-foreground)" }}
@@ -81,17 +84,19 @@ export default function SavedPaletteGallery({
             return (
               <article
                 key={palette.id}
-                className="min-w-0 rounded-xl border p-3 transition-[background-color,border-color,box-shadow] duration-300 hover:shadow-sm"
+                className="min-w-0 rounded-xl border p-3 transition-[background-color,border-color,box-shadow] duration-200 hover:shadow-sm"
                 style={{
                   borderColor: selected
                     ? "var(--cf-primary)"
                     : "var(--cf-border)",
                   backgroundColor: "var(--cf-background)",
+                  boxShadow: selected ? "0 0 0 1px var(--cf-primary)" : "none",
                 }}
               >
                 <div
-                  className="mb-3 flex h-12 overflow-hidden rounded-lg"
+                  role="img"
                   aria-label={`Color preview for ${palette.name}`}
+                  className="mb-3 flex h-12 overflow-hidden rounded-lg"
                 >
                   {Object.values(palette.tokens)
                     .slice(0, 6)
@@ -104,7 +109,7 @@ export default function SavedPaletteGallery({
                     ))}
                 </div>
 
-                <div className="flex items-start justify-between gap-2">
+                <div className="flex min-w-0 items-start justify-between gap-2">
                   <div className="min-w-0">
                     <h4
                       className="truncate text-sm font-semibold"
@@ -113,20 +118,27 @@ export default function SavedPaletteGallery({
                     >
                       {palette.name}
                     </h4>
+
                     <p
-                      className="mt-1 text-xs"
+                      className="mt-1 line-clamp-2 min-h-8 text-xs leading-4"
                       style={{ color: "var(--cf-muted-foreground)" }}
+                      title={palette.description}
                     >
-                      Custom palette
+                      {palette.description || "Custom color palette"}
                     </p>
                   </div>
 
                   {selected && (
-                    <Check
-                      size={16}
-                      style={{ color: "var(--cf-primary)" }}
-                      aria-label="Currently selected"
-                    />
+                    <span
+                      className="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-1 text-[10px] font-medium"
+                      style={{
+                        backgroundColor: "var(--cf-secondary)",
+                        color: "var(--cf-primary)",
+                      }}
+                    >
+                      <Check size={12} aria-hidden="true" />
+                      Selected
+                    </span>
                   )}
                 </div>
 
@@ -134,20 +146,30 @@ export default function SavedPaletteGallery({
                   <button
                     type="button"
                     onClick={() => onLoad(palette)}
+                    aria-label={
+                      selected
+                        ? `${palette.name} is currently selected`
+                        : `Load ${palette.name}`
+                    }
+                    aria-pressed={selected}
                     className="flex-1 rounded-lg px-3 py-2 text-xs font-semibold transition-opacity duration-200 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2"
                     style={{
-                      backgroundColor: "var(--cf-primary)",
-                      color: "var(--cf-primary-foreground)",
+                      backgroundColor: selected
+                        ? "var(--cf-secondary)"
+                        : "var(--cf-primary)",
+                      color: selected
+                        ? "var(--cf-foreground)"
+                        : "var(--cf-primary-foreground)",
                     }}
                   >
-                    {selected ? "Selected" : "Load palette"}
+                    {selected ? "Currently selected" : "Load palette"}
                   </button>
 
                   <button
                     type="button"
                     onClick={() => onDelete(palette)}
                     aria-label={`Delete ${palette.name}`}
-                    title="Delete saved palette"
+                    title={`Delete ${palette.name}`}
                     className="rounded-lg border p-2 transition-[background-color,color,border-color,opacity] duration-200 hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2"
                     style={{
                       borderColor: "var(--cf-border)",
