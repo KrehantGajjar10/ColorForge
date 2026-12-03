@@ -1,5 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { Eye, Maximize2, Minimize2 } from "lucide-react";
+import {
+  Eye,
+  Maximize2,
+  Minimize2,
+  Monitor,
+  Smartphone,
+  Tablet,
+} from "lucide-react";
 import { toast } from "sonner";
 
 import CardsPreview from "./CardsPreview";
@@ -15,6 +22,18 @@ interface PreviewWorkspaceProps {
   onPreviewModeChange: (mode: PreviewMode) => void;
 }
 
+type DeviceSize = "desktop" | "tablet" | "mobile";
+
+const deviceSizes: {
+  id: DeviceSize;
+  label: string;
+  icon: typeof Monitor;
+}[] = [
+  { id: "desktop", label: "Desktop", icon: Monitor },
+  { id: "tablet", label: "Tablet", icon: Tablet },
+  { id: "mobile", label: "Mobile", icon: Smartphone },
+];
+
 export default function PreviewWorkspace({
   palette,
   previewMode,
@@ -22,6 +41,7 @@ export default function PreviewWorkspace({
 }: PreviewWorkspaceProps) {
   const previewRef = useRef<HTMLElement | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [deviceSize, setDeviceSize] = useState<DeviceSize>("desktop");
 
   const activePreview = previewModes.find((mode) => mode.id === previewMode);
 
@@ -57,6 +77,15 @@ export default function PreviewWorkspace({
       toast.error("Unable to enter fullscreen mode.");
     }
   };
+
+  const deviceWidth =
+    deviceSize === "mobile"
+      ? "max-w-[390px]"
+      : deviceSize === "tablet"
+        ? "max-w-[768px]"
+        : isFullscreen
+          ? "max-w-450"
+          : "max-w-350";
 
   return (
     <section
@@ -99,6 +128,43 @@ export default function PreviewWorkspace({
         </nav>
 
         <div className="flex shrink-0 items-center gap-3">
+          {/* Device size switcher */}
+          <nav
+            className="flex shrink-0 items-center gap-1 rounded-lg border p-1"
+            style={{
+              borderColor: "var(--cf-border)",
+              backgroundColor: "var(--cf-background)",
+            }}
+            aria-label="Preview device size"
+          >
+            {deviceSizes.map((device) => {
+              const active = deviceSize === device.id;
+              const Icon = device.icon;
+
+              return (
+                <button
+                  key={device.id}
+                  type="button"
+                  onClick={() => setDeviceSize(device.id)}
+                  aria-label={`${device.label} preview`}
+                  aria-pressed={active}
+                  title={`${device.label} preview`}
+                  className="flex h-7 w-8 items-center justify-center rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+                  style={{
+                    backgroundColor: active
+                      ? "var(--cf-primary)"
+                      : "transparent",
+                    color: active
+                      ? "var(--cf-primary-foreground)"
+                      : "var(--cf-muted-foreground)",
+                  }}
+                >
+                  <Icon size={15} aria-hidden="true" />
+                </button>
+              );
+            })}
+          </nav>
+
           <div
             className="hidden items-center gap-2 text-xs md:flex"
             style={{ color: "var(--cf-muted-foreground)" }}
@@ -135,9 +201,7 @@ export default function PreviewWorkspace({
         style={{ backgroundColor: "var(--cf-secondary)" }}
       >
         <div
-          className={`mx-auto w-full ${
-            isFullscreen ? "max-w-450" : "max-w-350"
-          }`}
+          className={`mx-auto w-full ${deviceWidth} transition-[max-width] duration-300 ease-in-out`}
         >
           {/* Preview information */}
           <div
