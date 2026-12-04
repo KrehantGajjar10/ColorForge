@@ -186,6 +186,14 @@ export default function AppHeader() {
               palettes={availablePalettes}
               onSelect={handleSelectPalette}
             />
+
+            <Link
+              to="/community"
+              className="hidden rounded-lg px-3 py-2 text-xs font-medium transition-opacity hover:opacity-70 md:inline-flex"
+              style={{ color: "var(--cf-muted-foreground)" }}
+            >
+              Community
+            </Link>
           </div>
 
           <HeaderActions

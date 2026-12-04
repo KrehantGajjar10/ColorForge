@@ -4,6 +4,7 @@ import AppHeader from "./components/layout/AppHeader";
 import { ThemeProvider } from "./context/ThemeContext";
 import { LandingPage } from "./pages/LandingPage";
 import HomePage from "./pages/HomePage";
+import CommunityPage from "./pages/CommunityPage";
 
 function EditorPage() {
   return (
@@ -26,6 +27,7 @@ function App() {
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/editor" element={<EditorPage />} />
+          <Route path="/community" element={<CommunityPage />} />
           <Route path="*" element={<LandingPage />} />
         </Routes>
         <Toaster

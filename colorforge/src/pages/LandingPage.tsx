@@ -122,6 +122,7 @@ export function LandingPage() {
           <nav className="cf-nav-links" aria-label="Main navigation">
             <a href="#features">Features</a>
             <a href="#themes">Themes</a>
+            <Link to="/community">Community</Link>
             <a href="#about">About</a>
           </nav>
 
